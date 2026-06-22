@@ -7,7 +7,7 @@ import com.example.notification.dto.request.CreateTenantRequest;
 import com.example.notification.dto.request.RateLimitConfigRequest;
 import com.example.notification.dto.response.TenantResponse;
 import com.example.notification.exception.TenantNotFoundException;
-import com.example.notification.ratelimit.RateLimiterRegistry;
+import com.example.notification.ratelimit.RedisRateLimiterRegistry;
 import com.example.notification.repository.RateLimitConfigRepository;
 import com.example.notification.repository.TenantRepository;
 import com.example.notification.repository.UserRepository;
@@ -35,7 +35,7 @@ class TenantServiceTest {
     @Mock TenantRepository tenantRepository;
     @Mock UserRepository userRepository;
     @Mock RateLimitConfigRepository rateLimitConfigRepository;
-    @Mock RateLimiterRegistry rateLimiterRegistry;
+    @Mock RedisRateLimiterRegistry rateLimiterRegistry;
     @Mock PasswordEncoder passwordEncoder;
 
     TenantService service;

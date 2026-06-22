@@ -12,7 +12,7 @@ import com.example.notification.domain.enums.NotificationStatus;
 import com.example.notification.kafka.NotificationEventPublisher;
 import com.example.notification.kafka.NotificationStatusPublisher;
 import com.example.notification.observability.NotificationMetrics;
-import com.example.notification.ratelimit.RateLimiterRegistry;
+import com.example.notification.ratelimit.RedisRateLimiterRegistry;
 import com.example.notification.repository.DeliveryAttemptRepository;
 import com.example.notification.repository.NotificationRepository;
 import com.example.notification.repository.NotificationRequestRepository;
@@ -49,7 +49,7 @@ class DispatchServiceTest {
     @Mock DeliveryAttemptRepository deliveryAttemptRepository;
     @Mock NotificationEventPublisher eventPublisher;
     @Mock NotificationStatusPublisher statusPublisher;
-    @Mock RateLimiterRegistry rateLimiterRegistry;
+    @Mock RedisRateLimiterRegistry rateLimiterRegistry;
     @Mock CircuitBreakerRegistry circuitBreakerRegistry;
     @Mock CircuitBreaker circuitBreaker;
     @Mock ChannelDispatcher emailDispatcher;

@@ -9,7 +9,7 @@ import com.example.notification.domain.enums.AttemptStatus;
 import com.example.notification.domain.enums.NotificationStatus;
 import com.example.notification.kafka.NotificationEventPublisher;
 import com.example.notification.kafka.NotificationStatusPublisher;
-import com.example.notification.ratelimit.RateLimiterRegistry;
+import com.example.notification.ratelimit.RedisRateLimiterRegistry;
 import com.example.notification.repository.NotificationRequestRepository;
 import com.example.notification.repository.DeliveryAttemptRepository;
 import com.example.notification.repository.NotificationRepository;
@@ -48,7 +48,7 @@ import java.util.UUID;
 public class DispatchService {
 
     private final Map<String, ChannelDispatcher> dispatchers;
-    private final RateLimiterRegistry rateLimiterRegistry;
+    private final RedisRateLimiterRegistry rateLimiterRegistry;
     private final CircuitBreakerRegistry circuitBreakerRegistry;
     private final NotificationEventPublisher eventPublisher;
     private final NotificationStatusPublisher statusPublisher;
@@ -59,7 +59,7 @@ public class DispatchService {
     private final NotificationMetrics metrics;
 
     public DispatchService(java.util.List<ChannelDispatcher> channelDispatchers,
-                           RateLimiterRegistry rateLimiterRegistry,
+                           RedisRateLimiterRegistry rateLimiterRegistry,
                            CircuitBreakerRegistry circuitBreakerRegistry,
                            NotificationEventPublisher eventPublisher,
                            NotificationStatusPublisher statusPublisher,

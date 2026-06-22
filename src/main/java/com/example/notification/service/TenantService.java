@@ -9,7 +9,7 @@ import com.example.notification.dto.request.CreateTenantRequest;
 import com.example.notification.dto.request.RateLimitConfigRequest;
 import com.example.notification.dto.response.TenantResponse;
 import com.example.notification.exception.TenantNotFoundException;
-import com.example.notification.ratelimit.RateLimiterRegistry;
+import com.example.notification.ratelimit.RedisRateLimiterRegistry;
 import com.example.notification.repository.RateLimitConfigRepository;
 import com.example.notification.repository.TenantRepository;
 import com.example.notification.repository.UserRepository;
@@ -30,7 +30,7 @@ public class TenantService {
     private final TenantRepository tenantRepository;
     private final UserRepository userRepository;
     private final RateLimitConfigRepository rateLimitConfigRepository;
-    private final RateLimiterRegistry rateLimiterRegistry;
+    private final RedisRateLimiterRegistry rateLimiterRegistry;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
